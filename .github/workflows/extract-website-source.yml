@@ -1,0 +1,50 @@
+name: Extract Swastik Consultancy website source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Extract the supplied project archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="swastik-consultancy-website.zip"
+          test -f "$archive"
+          mkdir -p /tmp/swastik-source
+          unzip -q "$archive" -d /tmp/swastik-source
+          source_dir="/tmp/swastik-source/swastik-consultancy"
+          test -f "$source_dir/package.json"
+          rsync -a --exclude='.git' --exclude='tsconfig.tsbuildinfo' "$source_dir/" ./
+          rm -f "$archive"
+          echo "Extracted website project files:"
+          find app components content lib public -type f | sort
+
+      - name: Install dependencies and verify production build
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Commit the extracted website
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add extracted Swastik Consultancy website source"
+          git push origin HEAD:main
