@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+ * Swastik Consultancy design tokens.
+ * Palette taken from the client logo and PRD section 2.2.
+ */
+@theme {
+  --color-navy-950: #0f2348;
+  --color-navy-900: #183568; /* Deep navy - footer, overlays, high-contrast areas */
+  --color-navy-800: #1d3d78;
+  --color-navy-700: #24478b; /* Primary navy - headings, nav, primary buttons */
+  --color-navy-600: #2f58a6;
+  --color-navy-100: #dfe7f4;
+  --color-navy-50: #f3f6fb; /* Alternate section background */
+
+  --color-saffron-700: #a85a14; /* Saffron text on white (AA contrast) */
+  --color-saffron-600: #c96f1d;
+  --color-saffron-500: #e38b32; /* Accent saffron - highlights, icons, dividers */
+  --color-saffron-200: #f6d2ad;
+  --color-saffron-50: #fdf5ec;
+
+  --color-ink: #253247; /* Body text */
+  --color-ink-muted: #4f5d73;
+  --color-line: #dbe2ee;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(15 35 72 / 0.04), 0 8px 24px -12px rgb(15 35 72 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 35 72 / 0.05), 0 18px 40px -18px rgb(15 35 72 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy-900;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-saffron-200);
+    color: var(--color-navy-950);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-saffron-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-saffron-700 uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-7 rounded-full bg-saffron-500;
+  }
+
+  .prose-body p + p {
+    @apply mt-4;
+  }
+
+  /* FAQ disclosure marker */
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .legal h2 {
+    @apply mt-12 mb-3 font-serif text-2xl font-semibold;
+  }
+  .legal h3 {
+    @apply mt-8 mb-2 text-lg font-bold;
+  }
+  .legal p,
+  .legal li {
+    @apply leading-relaxed text-ink;
+  }
+  .legal p {
+    @apply mt-3;
+  }
+  .legal ul {
+    @apply mt-3 list-disc space-y-1.5 pl-6;
+  }
+  .legal a {
+    @apply font-semibold text-navy-700 underline underline-offset-4 hover:text-navy-900;
+  }
+}
+
+/* Gentle entrance for hero content only (respects reduced motion via base rule). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.animate-rise-delay {
+  animation: rise-in 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
